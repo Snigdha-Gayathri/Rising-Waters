@@ -1,93 +1,176 @@
-# Rising Waters – Flood Risk Classifier
+🌊 Rising Waters - A Logistic Regression Model for Flood Occurrence Prediction
 
-_A machine learning-powered web app for classifying flood risk based on rainfall patterns_
+A Machine Learning classification project that predicts flood occurrence using Logistic Regression based on geographical, environmental, and disaster-related features.
 
----
+📌 Project Overview
 
-## 📌 Overview
+This project builds a binary classification model to predict whether a flood occurred (1) or not (0) using historical disaster data.
 
-**Rising Waters** is a machine learning project designed to predict flood risk levels based on rainfall and weather distribution patterns. It uses a **Logistic Regression model** to classify user input into **Low**, **Mid**, or **High** flood risk categories, displayed through a clean and simple **Flask web interface**.
+The workflow includes:
 
-> ⚠️ **Note**: Due to project constraints, the model was trained on a **very small dataset (only 115 records)**. Complex models like XGBoost were found to **overfit**, and were replaced with **Logistic Regression** for more generalizable predictions.
+Data loading and inspection
 
----
+Missing value handling
 
-## ✨ Features
+Categorical encoding
 
-- ✅ Predicts flood risk using user-provided weather inputs
-- 🧠 Implements **Logistic Regression** for stability on small datasets
-- 💻 Flask-based web application with intuitive risk classification output
-- 📈 Risk categories: **Low**, **Mid**, or **High**
-- 🎥 [Watch Demo Video](https://drive.google.com/file/d/1s92rOpspIY0mZtdsOUABsVojA3j8i0J4/view)
+Train-test split (Stratified 80-20)
 
----
+Feature scaling using StandardScaler
 
-## 🧠 Tech Stack
+Logistic Regression model training
 
-- **Python**, **pandas**,**numpy**, **scikit-learn**
-- **Logistic Regression**
-- **Flask** (web framework)
-- **HTML/CSS** (for templates and styling)
+Model evaluation (Accuracy, Confusion Matrix, Classification Report)
 
----
+Feature importance analysis
 
-## Project Structure
+Visualization of results
 
-Rising-Waters/  
-├── app/ # Flask application and UI logic  
-├── data/ # Raw and processed datasets  
-├── models/ # Saved machine learning models  
-├── notebooks/ # Jupyter notebooks for EDA and modelling  
-├── requirements.txt # Python dependencies  
-├── README.md # Project overview  
-└── LICENSE # License file
+📊 Dataset Information
 
-## 🚀 Getting Started
+Total Samples: 6,237
 
-### ✅ Prerequisites
+Total Features: 11 (after target separation)
 
-- Python 3.8+
-- pip
+Target Variable: occured
 
-### 🔧 Installation
+Class Distribution:
 
-```bash
-# Clone the repo
-git clone https://github.com/ananyagupta17/Rising-Waters.git
-cd Rising-Waters
+Flood (1): 67.21%
 
-# Install dependencies
+No Flood (0): 32.78%
+
+Features Used
+
+Disaster Type
+
+Latitude
+
+Longitude
+
+Total Deaths
+
+Total Affected
+
+Duration
+
+Time
+
+Rainfall
+
+Elevation
+
+Slope
+
+Distance
+
+⚙️ Technologies Used
+
+Python
+
+Pandas
+
+NumPy
+
+Matplotlib
+
+Seaborn
+
+Scikit-learn
+
+🧠 Model Details
+
+Model: Logistic Regression
+Solver: lbfgs
+Regularization (C): 1.0
+Max Iterations: 1000
+Convergence: 11 iterations
+
+📈 Model Performance
+
+Accuracy: 100%
+
+Precision: 1.00
+
+Recall: 1.00
+
+F1-Score: 1.00
+
+Confusion Matrix
+[[409   0]
+ [  0 839]]
+
+
+True Negatives: 409
+
+True Positives: 839
+
+False Positives: 0
+
+False Negatives: 0
+
+📊 Feature Importance (Top Influencers)
+Feature	Impact
+Disaster Type	Strongest impact
+Rainfall	Positive influence
+Total Affected	Positive influence
+Longitude	Positive influence
+Total Deaths	Moderate influence
+
+Green coefficients increase flood probability.
+Red coefficients decrease flood probability.
+
+📂 Project Structure
+├── data/
+├── notebooks/
+├── models/
+├── src/
+├── confusion_matrix.png
+├── feature_coefficients.png
+├── requirements.txt
+└── README.md
+
+🚀 How to Run
+
+Clone the repository:
+
+git clone https://github.com/Snigdha-Gayathri/Rising-Waters.git
+
+
+Install dependencies:
+
 pip install -r requirements.txt
 
-```
 
-## 📊 Model Performance (Logistic Regression on Small Dataset)
+Run the script:
 
-              precision    recall  f1-score   support
+python your_script_name.py
 
-           0       1.00      1.00      1.00        20
-           1       1.00      1.00      1.00         3
+📌 Key Learning Outcomes
 
-    accuracy                           1.00        23
+Preventing data leakage using proper train-test scaling
 
-macro avg 1.00 1.00 1.00 23
-weighted avg 1.00 1.00 1.00 23
+Handling class imbalance using stratified sampling
 
-# Confusion matrix
+Understanding Logistic Regression coefficients
 
-[[20  0]
- [ 0  3]]
+Interpreting confusion matrix correctly
 
----
+Visualizing model performance
 
-## 📸 Screenshots
+⚠️ Note
 
-> _Explore the user interface of Rising Waters_
+The model achieved 100% accuracy, which may indicate:
 
-| Home Page                            | Introduction Page                      |
-| ------------------------------------ | -------------------------------------- |
-| ![Home](app/static/assets/home.jpeg) | ![Intro](app/static/assets/intro.jpeg) |
+Highly separable dataset
 
-| Prediction Form                            | Risk Output Page                                 |
-| ------------------------------------------ | ------------------------------------------------ |
-| ![Predict](app/static/assets/predict.jpeg) | ![Prediction](app/static/assets/prediction.jpeg) |
+Potential data leakage
+
+Strong predictive features
+
+Further validation with cross-validation is recommended for real-world deployment.
+
+👩‍💻 Author
+
+Snigdha Gayathri
+Final Year CSE (AI & ML)
