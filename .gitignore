@@ -13,3 +13,10 @@ venv/
 
 # System files
 .DS_Store
+venv/
+__pycache__/
+*.pyc
+*.pkl
+*.h5
+*.pt
+.env
